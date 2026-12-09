@@ -8,7 +8,7 @@ permalink: /projects/project1/
 {% include return.html %}
 
 # 3-Link Robot Arm Path Planning & Manipulability Analysis  
-*A* Algorithm + Workspace Manipulability Ellipsoid | Ritsumeikan University*
+*A\* Algorithm + Workspace Manipulability Ellipsoid | Ritsumeikan University*
 
 <hr/>
 
