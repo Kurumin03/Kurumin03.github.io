@@ -24,7 +24,7 @@ permalink: /introduction/
   
 ---
 
-## 🛠️ Technical Skills
+## Technical Skills
 
 | Programming & Tools            | CAD & Simulation    | Web & Design      |
 | ------------------------------ | ------------------- | ----------------- |
@@ -34,7 +34,7 @@ permalink: /introduction/
 
 ---
 
-## 📜 Certifications & Courses
+## Certifications & Courses
 
 - **JLPT N1** (Japanese Proficiency)  
 - **Coursera:** Robotics Specialization (UPenn)  
@@ -43,7 +43,7 @@ permalink: /introduction/
 
 ---
 
-## 🌐 Languages
+## Languages
 
 - Malay (Native)  
 - English (Proficient, TOEIC 965)  
@@ -51,7 +51,7 @@ permalink: /introduction/
 
 ---
 
-## 🎯 Career Objective
+## Career Objective
 
 > To leverage my robotics expertise—combining advanced kinematics, planning algorithms, and hands-on system integration—to design and deploy next-generation autonomous solutions in industry.
 

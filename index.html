@@ -47,75 +47,101 @@ permalink: /
 <section id="quests" class="section">
   <h2 class="plate"><span data-pixel>Quest log</span></h2>
 
-  <article class="guild window">
-    <img class="guild-logo" src="{{ '/assets/img/solaine-logo.jpg' | relative_url }}" width="360" height="360" alt="Solaine Studio logo: a watercolour sun over a cottage on a hill">
-    <div class="guild-text">
-      <p class="tag">Guild hall</p>
-      <h3><span data-pixel data-shadow>Solaine Studio</span></h3>
-      <p>An independent game and app studio based in Malaysia. Every quest below is built under its roof: cozy games, useful apps and stories with heart.</p>
-      <a class="game-btn" href="https://solainestudio.com/">Visit solainestudio.com</a>
+  <div class="realm">
+    <div class="realm-map window">
+      <div class="map-scroll">
+      <div class="map-stage">
+        <img class="map-art" src="{{ '/assets/img/realm-map.svg' | relative_url }}" width="1000" height="700" alt="Hand-drawn map of the Solaine Realm. Each place on it is one of my projects.">
+        <p class="map-title" aria-hidden="true"><span data-pixel>The Solaine Realm</span></p>
+        <nav class="spots" aria-label="Places on the map">
+          <a class="spot" href="#q-guild" style="--x:44.0%;--y:42.4%;--w:19.4%;--h:21.4%"><span class="spot-label">Solaine Studio</span></a>
+          <a class="spot" href="#q-pawstep" style="--x:21.5%;--y:45.7%;--w:19.4%;--h:20.1%"><span class="spot-label">Pawstep</span></a>
+          <a class="spot" href="#q-pelita" style="--x:82.0%;--y:71.1%;--w:20.2%;--h:24.5%"><span class="spot-label">Pelita</span></a>
+          <a class="spot" href="#q-celestial" style="--x:78.0%;--y:29.6%;--w:26.4%;--h:32.1%"><span class="spot-label">Celestial Gate</span></a>
+          <a class="spot" href="#q-docking" style="--x:16.5%;--y:73.9%;--w:13.2%;--h:15.7%"><span class="spot-label">UR5e docking</span></a>
+          <a class="spot" href="#q-astar" style="--x:31.5%;--y:82.6%;--w:13.2%;--h:20.1%"><span class="spot-label">A* planner</span></a>
+          <a class="spot" href="#q-pingpong" style="--x:45.2%;--y:73.6%;--w:15.4%;--h:15.1%"><span class="spot-label">Ping pong robot</span></a>
+          <a class="spot" href="#q-milling" style="--x:58.0%;--y:85.1%;--w:14.1%;--h:15.7%"><span class="spot-label">Milling guard</span></a>
+        </nav>
+        <span class="traveller" aria-hidden="true"><svg viewBox="0 0 15 9" shape-rendering="crispEdges"><rect x="10" y="0" width="1" height="1" fill="#e8893a"/><rect x="13" y="0" width="1" height="1" fill="#e8893a"/><rect x="10" y="1" width="4" height="1" fill="#e8893a"/><rect x="0" y="2" width="1" height="1" fill="#e8893a"/><rect x="10" y="2" width="1" height="1" fill="#e8893a"/><rect x="11" y="2" width="1" height="1" fill="#2b2d5c"/><rect x="12" y="2" width="1" height="1" fill="#e8893a"/><rect x="13" y="2" width="1" height="1" fill="#2b2d5c"/><rect x="14" y="2" width="1" height="1" fill="#e8893a"/><rect x="0" y="3" width="1" height="1" fill="#e8893a"/><rect x="10" y="3" width="5" height="1" fill="#e8893a"/><rect x="1" y="4" width="4" height="1" fill="#e8893a"/><rect x="5" y="4" width="1" height="1" fill="#b8621f"/><rect x="6" y="4" width="2" height="1" fill="#e8893a"/><rect x="8" y="4" width="1" height="1" fill="#b8621f"/><rect x="9" y="4" width="3" height="1" fill="#e8893a"/><rect x="12" y="4" width="1" height="1" fill="#2b2d5c"/><rect x="13" y="4" width="1" height="1" fill="#f4a7a0"/><rect x="2" y="5" width="3" height="1" fill="#e8893a"/><rect x="5" y="5" width="1" height="1" fill="#b8621f"/><rect x="6" y="5" width="2" height="1" fill="#e8893a"/><rect x="8" y="5" width="1" height="1" fill="#b8621f"/><rect x="9" y="5" width="4" height="1" fill="#e8893a"/><rect x="2" y="6" width="10" height="1" fill="#e8893a"/><g class="legA"><rect x="2" y="7" width="1" height="1" fill="#e8893a"/><rect x="4" y="7" width="1" height="1" fill="#e8893a"/><rect x="9" y="7" width="1" height="1" fill="#e8893a"/><rect x="11" y="7" width="1" height="1" fill="#e8893a"/><rect x="2" y="8" width="1" height="1" fill="#b8621f"/><rect x="4" y="8" width="1" height="1" fill="#b8621f"/><rect x="9" y="8" width="1" height="1" fill="#b8621f"/><rect x="11" y="8" width="1" height="1" fill="#b8621f"/></g><g class="legB"><rect x="3" y="7" width="1" height="1" fill="#e8893a"/><rect x="5" y="7" width="1" height="1" fill="#e8893a"/><rect x="8" y="7" width="1" height="1" fill="#e8893a"/><rect x="10" y="7" width="1" height="1" fill="#e8893a"/><rect x="3" y="8" width="1" height="1" fill="#b8621f"/><rect x="5" y="8" width="1" height="1" fill="#b8621f"/><rect x="8" y="8" width="1" height="1" fill="#b8621f"/><rect x="10" y="8" width="1" height="1" fill="#b8621f"/></g></svg></span>
+      </div>
+      </div>
+      <p class="map-hint"><span class="hint-wide">Pick a place on the map to read about it.</span><span class="hint-narrow">Swipe across the map, then tap a place to read about it.</span></p>
     </div>
-  </article>
 
-  <div class="quests">
-    <article class="quest window">
-      <img class="quest-art" src="{{ '/assets/img/art-pawstep.svg' | relative_url }}" width="128" height="180" alt="">
-      <div class="quest-body">
+    <div class="realm-cards">
+      <article id="q-guild" class="quest-card window" tabindex="-1" aria-labelledby="q-guild-title">
+        <img class="card-art card-art-logo" src="{{ '/assets/img/solaine-logo.jpg' | relative_url }}" width="360" height="360" alt="Solaine Studio logo: a watercolour sun over a cottage on a hill">
+        <p class="tag">Guild hall</p>
+        <h3 id="q-guild-title">Solaine Studio</h3>
+        <p>An independent game and app studio based in Malaysia. Every place on this map is built under its roof: cozy games, useful apps and stories with heart.</p>
+        <a class="game-btn small" href="https://solainestudio.com/">Visit solainestudio.com</a>
+      </article>
+
+      <article id="q-pawstep" class="quest-card window" tabindex="-1" aria-labelledby="q-pawstep-title">
+        <img class="card-art" src="{{ '/assets/img/place-pawstep.svg' | relative_url }}" width="300" height="200" alt="">
         <p class="tag">Game</p>
-        <h3>Just One More Pawstep</h3>
+        <h3 id="q-pawstep-title">Just One More Pawstep</h3>
         <p>A puzzle game about guiding a cat into a box. One more step… just one more.</p>
         <a class="game-btn small" href="https://opengame.io/g/8dzjqxni2y">Play on OpenGame</a>
-      </div>
-    </article>
+      </article>
 
-    <article class="quest window">
-      <img class="quest-art" src="{{ '/assets/img/art-pelita.svg' | relative_url }}" width="128" height="180" alt="">
-      <div class="quest-body">
+      <article id="q-pelita" class="quest-card window" tabindex="-1" aria-labelledby="q-pelita-title">
+        <img class="card-art" src="{{ '/assets/img/place-pelita.svg' | relative_url }}" width="300" height="200" alt="">
         <p class="tag">App</p>
-        <h3>Pelita Wedding Planner</h3>
+        <h3 id="q-pelita-title">Pelita Wedding Planner</h3>
         <p>A wedding planner app designed around Malaysian weddings.</p>
         <a class="game-btn small" href="https://pelitaweddingplanner.com/">Visit the app's site</a>
-      </div>
-    </article>
+      </article>
 
-    <article class="quest window">
-      <img class="quest-art" src="{{ '/assets/img/art-celestial.svg' | relative_url }}" width="128" height="180" alt="">
-      <div class="quest-body">
+      <article id="q-celestial" class="quest-card window" tabindex="-1" aria-labelledby="q-celestial-title">
+        <img class="card-art" src="{{ '/assets/img/celestial-gate.jpg' | relative_url }}" width="1120" height="630" alt="Celestial Gate art: a ginger-haired traveller with cat ears and a striped tail holds up a guild token above a walled city of ring-shaped districts at sunset">
         <p class="tag">Unreal Engine game</p>
-        <h3>Celestial Gate</h3>
+        <h3 id="q-celestial-title">Celestial Gate</h3>
         <p>Sorrel, a little ginger cat, wakes beneath broken arches in an unfamiliar meadow, and a young patrol dog offers him a paw.</p>
         <details class="prologue">
           <summary>Read the prologue</summary>
           <p>Sorrel remembers the hand that waited for him on a rainy doorstep. When the little ginger cat falls asleep on his favourite blue blanket and wakes beneath the broken arches of an unfamiliar meadow, a young patrol dog offers him a paw in just the same way.</p>
           <p>Follow them into Guild City, where the guild archives hold a curious promise: somewhere beyond nine ancient trials, there may be a way home.</p>
         </details>
-      </div>
-    </article>
-  </div>
+      </article>
 
-  <div class="cleared window">
-    <img class="cleared-art" src="{{ '/assets/img/art-research.svg' | relative_url }}" width="128" height="180" alt="">
-    <div>
-      <h3>Cleared quests</h3>
-      <p class="cleared-intro">Robotics and engineering projects from university.</p>
-      <ul class="cleared-list">
-        <li>
-          <a href="{{ '/projects/project4/' | relative_url }}">Automated docking approach for a UR5e robot</a>
-          <span>Degree research, Ritsumeikan University. YOLOv8 finds the docking module through an eye-in-hand camera, and MoveIt plans the arm's approach.</span>
-        </li>
-        <li>
-          <a href="{{ '/projects/project1/' | relative_url }}">Robot arm path planning with A*</a>
-          <span>Ritsumeikan University. A* search for a 3-link arm that prefers poses with high manipulability.</span>
-        </li>
-        <li>
-          <a href="{{ '/projects/project2/' | relative_url }}">Ping pong robot</a>
-          <span>Robot Creation Experiment, Ritsumeikan University. Tracks and returns balls on its own using computer vision.</span>
-        </li>
-        <li>
-          <a href="{{ '/projects/project3/' | relative_url }}">Safety cover for a horizontal milling machine</a>
-          <span>Final year project, Universiti Kuala Lumpur. Guarding that protects operators from flying chips.</span>
-        </li>
-      </ul>
+      <article id="q-docking" class="quest-card window" tabindex="-1" aria-labelledby="q-docking-title">
+        <img class="card-art" src="{{ '/assets/img/place-docking.svg' | relative_url }}" width="300" height="200" alt="">
+        <p class="tag">Cleared quest</p>
+        <h3 id="q-docking-title">Automated docking for a UR5e robot</h3>
+        <p>Degree research at Ritsumeikan University. YOLOv8 finds the docking module through an eye-in-hand camera, and MoveIt plans the arm's approach.</p>
+        <a class="game-btn small" href="{{ '/projects/project4/' | relative_url }}">Read the project</a>
+      </article>
+
+      <article id="q-astar" class="quest-card window" tabindex="-1" aria-labelledby="q-astar-title">
+        <img class="card-art" src="{{ '/assets/img/place-astar.svg' | relative_url }}" width="300" height="200" alt="">
+        <p class="tag">Cleared quest</p>
+        <h3 id="q-astar-title">Robot arm path planning with A*</h3>
+        <p>Ritsumeikan University. An A* search for a 3-link arm that prefers poses with high manipulability.</p>
+        <a class="game-btn small" href="{{ '/projects/project1/' | relative_url }}">Read the project</a>
+      </article>
+
+      <article id="q-pingpong" class="quest-card window" tabindex="-1" aria-labelledby="q-pingpong-title">
+        <img class="card-art" src="{{ '/assets/img/place-pingpong.svg' | relative_url }}" width="300" height="200" alt="">
+        <p class="tag">Cleared quest</p>
+        <h3 id="q-pingpong-title">Ping pong robot</h3>
+        <p>Robot Creation Experiment at Ritsumeikan University. It tracks the ball with computer vision and returns it on its own.</p>
+        <a class="game-btn small" href="{{ '/projects/project2/' | relative_url }}">Read the project</a>
+      </article>
+
+      <article id="q-milling" class="quest-card window" tabindex="-1" aria-labelledby="q-milling-title">
+        <img class="card-art" src="{{ '/assets/img/place-milling.svg' | relative_url }}" width="300" height="200" alt="">
+        <p class="tag">Cleared quest</p>
+        <h3 id="q-milling-title">Safety cover for a milling machine</h3>
+        <p>Final year project at Universiti Kuala Lumpur: a guard that protects the operator from flying chips.</p>
+        <a class="game-btn small" href="{{ '/projects/project3/' | relative_url }}">Read the project</a>
+      </article>
+      <div class="card-nav" hidden>
+        <button type="button" data-step="-1">Previous</button>
+        <span class="card-count"></span>
+        <button type="button" data-step="1">Next</button>
+      </div>
     </div>
   </div>
 </section>
