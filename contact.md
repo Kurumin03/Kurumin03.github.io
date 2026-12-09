@@ -1,20 +1,15 @@
 ---
-layout: fullwidth
-title: Contact / Hire Me
+layout: page
+chapter: Save point
+title: Contact
 permalink: /contact/
 ---
 
-{% include return.html %}
+# Contact
 
-# Contact / Hire Me
+Want to work together, talk about robots, or just say hi?
 
-<form class="contact-form" action="mailto:your.email@example.com" method="post" enctype="text/plain">
-  <label>Name:<br><input type="text" name="Name" required></label>
-  <label>Email:<br><input type="email" name="Email" required></label>
-  <label>Message:<br><textarea name="Message" rows="5" required></textarea></label>
-  <button type="submit" class="form-btn">Send Message</button>
-</form>
-
-<footer class="page-return-footer">
-  <a href="/" class="return-btn">Return to Home</a>
-</footer>
+- **Email:** [abdulmuhyi@solainestudio.com](mailto:abdulmuhyi@solainestudio.com)
+- **LinkedIn:** [abdul-muhyi03](https://www.linkedin.com/in/abdul-muhyi03/)
+- **Studio:** [solainestudio.com](https://solainestudio.com/)
+- **Résumé:** [Download the PDF](/assets/ABDUL%20MUHYI%20BIN%20FAIDZULI_RESUME.pdf)

@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Character
 title: Introduction
 permalink: /introduction/
 ---

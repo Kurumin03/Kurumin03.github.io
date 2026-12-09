@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Inventory
 title: Skills & Technologies
 permalink: /skills/
 ---

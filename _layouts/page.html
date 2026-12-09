@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body>
+{% include topbar.html %}
+<main id="main" class="page-main">
+  <a class="back-link" href="{{ '/' | relative_url }}">Back to the map</a>
+  <p class="plate"><span data-pixel>{{ page.chapter | default: 'Archive' }}</span></p>
+  <article class="window prose">
+{{ content }}
+  </article>
+</main>
+{% include footer.html %}
+</body>
+</html>

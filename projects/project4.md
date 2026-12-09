@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Quest log
 title: Automated Docking Approach Phase for UR5e Robot using YOLOv8
 permalink: /projects/project4/
 ---

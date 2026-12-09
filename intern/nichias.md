@@ -1,5 +1,6 @@
 ---
-layout: fullwidth
+layout: page
+chapter: Journey
 title: Nichias FGS Sdn. Bhd.
 permalink: /intern/nichias/
 ---

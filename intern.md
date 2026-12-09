@@ -1,16 +1,10 @@
 ---
-layout: fullwidth
-title: Intern
-permalink: /intern
+layout: page
+chapter: Journey
+title: Internship
+permalink: /intern/
 ---
 
-{% include return.html %}
+# Internship
 
-<section class="intern-list">
-  <h1>Intern</h1>
-  - Nichias FGS Sdn. Bhd. — Automation Intern
-</section>
-
-<footer class="page-return-footer">
-  <a href="/" class="return-btn">Return to Home</a>
-</footer>
+- [Nichias FGS Sdn. Bhd.](/intern/nichias/): Automation intern, August to October 2022

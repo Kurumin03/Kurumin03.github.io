@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Quest log
 title: Project 2
 permalink: /projects/project2/
 ---

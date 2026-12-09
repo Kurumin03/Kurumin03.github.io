@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Journey
 title: SMK Agama Kedah
 permalink: /education/smk-agama-kedah/
 ---

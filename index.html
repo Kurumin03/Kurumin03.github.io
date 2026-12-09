@@ -1,121 +1,199 @@
 ---
-layout: fullwidth
+layout: home
 title: Home
 permalink: /
 ---
 
-<!-- Top Header -->
-<header class="topnav">
-  <nav class="left-nav">
-    <a href="#" data-panel="projects"       class="nav-btn">Projects</a>
-    <a href="#" data-panel="education"      class="nav-btn">Education</a>
-    <a href="#" data-panel="intern"         class="nav-btn">Intern</a>
-    <a href="#" data-panel="about"          class="nav-btn">Introduction</a>
-    <a href="#" data-panel="skills"         class="nav-btn">Skills</a>
-    <a href="#" data-panel="certifications" class="nav-btn">Certifications</a>
-    <a href="#" data-panel="contact"        class="nav-btn">Contact</a>
-  </nav>
-  <div class="right-header">
-    <span class="cursive">ABDUL MUHYI</span>
+<!-- Title screen: the same animated banner as the GitHub profile -->
+<section class="title-screen" aria-label="Title screen">
+  <a class="title-art" href="#character">
+    <img src="{{ '/assets/img/banner.svg' | relative_url }}" width="840" height="290"
+         alt="Player 1 has entered the game: Abdul Muhyi, robotics engineer, game and app developer, founder of Solaine Studio. Press start.">
+  </a>
+</section>
+
+<!-- Character sheet -->
+<section id="character" class="section">
+  <h2 class="plate"><span data-pixel>Character</span></h2>
+  <div class="character">
+    <figure class="portrait window">
+      <img src="{{ '/assets/img/portrait.jpg' | relative_url }}" width="640" height="640" alt="Abdul Muhyi in a suit, smiling">
+      <figcaption>
+        <span class="nameplate" data-pixel data-shadow>Abdul Muhyi</span>
+        <span class="class-line">Robotics engineer, game and app developer</span>
+      </figcaption>
+    </figure>
+
+    <div class="dialogue window">
+      <p class="speaker" data-pixel>Abdul</p>
+      <p>Hi, I'm Abdul Muhyi. I work at <strong>TP Malaysia</strong> and I'm the founder of <a href="https://solainestudio.com/">Solaine Studio</a>, an independent game and app studio based in Malaysia.</p>
+      <p>My background is in robotics. For my degree research at Ritsumeikan University, I used a camera and YOLOv8 to help a UR5e robot arm locate a docking target and move toward it.</p>
+      <p>These days I spend part of my time building <a href="https://opengame.io/g/8dzjqxni2y">Just One More Pawstep</a> and <a href="https://pelitaweddingplanner.com/">Pelita Wedding Planner</a>, and I'm making Celestial Gate in Unreal Engine.</p>
+      <span class="next-arrow" aria-hidden="true"></span>
+    </div>
+
+    <dl class="stats window">
+      <div><dt>Day job</dt><dd>TP Malaysia</dd></div>
+      <div><dt>Guild</dt><dd>Solaine Studio, founder</dd></div>
+      <div><dt>Training</dt><dd>Robotics, Ritsumeikan University</dd></div>
+      <div><dt>Languages</dt><dd>Malay, English (TOEIC 965), Japanese (JLPT N1)</dd></div>
+      <div><dt>Off duty</dt><dd>Badminton, matcha, travelling and café hunting</dd></div>
+      <div class="stats-more"><a href="{{ '/introduction/' | relative_url }}">Full character profile</a></div>
+    </dl>
   </div>
-</header>
+</section>
 
-<!-- Hero Section -->
-<section class="hero">
-  <div class="hero-text">
-    <h1>Welcome!</h1>
-    <p>
-      Robotics major at Ritsumeikan University with a passion for inverse kinematics,
-      path planning, and real-world automation.
-    </p>
+<!-- Quest log -->
+<section id="quests" class="section">
+  <h2 class="plate"><span data-pixel>Quest log</span></h2>
+
+  <article class="guild window">
+    <img class="guild-logo" src="{{ '/assets/img/solaine-logo.jpg' | relative_url }}" width="360" height="360" alt="Solaine Studio logo: a watercolour sun over a cottage on a hill">
+    <div class="guild-text">
+      <p class="tag">Guild hall</p>
+      <h3><span data-pixel data-shadow>Solaine Studio</span></h3>
+      <p>An independent game and app studio based in Malaysia. Every quest below is built under its roof: cozy games, useful apps and stories with heart.</p>
+      <a class="game-btn" href="https://solainestudio.com/">Visit solainestudio.com</a>
+    </div>
+  </article>
+
+  <div class="quests">
+    <article class="quest window">
+      <img class="quest-art" src="{{ '/assets/img/art-pawstep.svg' | relative_url }}" width="128" height="180" alt="">
+      <div class="quest-body">
+        <p class="tag">Game</p>
+        <h3>Just One More Pawstep</h3>
+        <p>A puzzle game about guiding a cat into a box. One more step… just one more.</p>
+        <a class="game-btn small" href="https://opengame.io/g/8dzjqxni2y">Play on OpenGame</a>
+      </div>
+    </article>
+
+    <article class="quest window">
+      <img class="quest-art" src="{{ '/assets/img/art-pelita.svg' | relative_url }}" width="128" height="180" alt="">
+      <div class="quest-body">
+        <p class="tag">App</p>
+        <h3>Pelita Wedding Planner</h3>
+        <p>A wedding planner app designed around Malaysian weddings.</p>
+        <a class="game-btn small" href="https://pelitaweddingplanner.com/">Visit the app's site</a>
+      </div>
+    </article>
+
+    <article class="quest window">
+      <img class="quest-art" src="{{ '/assets/img/art-celestial.svg' | relative_url }}" width="128" height="180" alt="">
+      <div class="quest-body">
+        <p class="tag">Unreal Engine game</p>
+        <h3>Celestial Gate</h3>
+        <p>Sorrel, a little ginger cat, wakes beneath broken arches in an unfamiliar meadow, and a young patrol dog offers him a paw.</p>
+        <details class="prologue">
+          <summary>Read the prologue</summary>
+          <p>Sorrel remembers the hand that waited for him on a rainy doorstep. When the little ginger cat falls asleep on his favourite blue blanket and wakes beneath the broken arches of an unfamiliar meadow, a young patrol dog offers him a paw in just the same way.</p>
+          <p>Follow them into Guild City, where the guild archives hold a curious promise: somewhere beyond nine ancient trials, there may be a way home.</p>
+        </details>
+      </div>
+    </article>
   </div>
-  <div class="hero-image">
-    <img src="{{ '/assets/A7M00937.JPG' | relative_url }}" alt="Abdul Muhyi">
+
+  <div class="cleared window">
+    <img class="cleared-art" src="{{ '/assets/img/art-research.svg' | relative_url }}" width="128" height="180" alt="">
+    <div>
+      <h3>Cleared quests</h3>
+      <p class="cleared-intro">Robotics and engineering projects from university.</p>
+      <ul class="cleared-list">
+        <li>
+          <a href="{{ '/projects/project4/' | relative_url }}">Automated docking approach for a UR5e robot</a>
+          <span>Degree research, Ritsumeikan University. YOLOv8 finds the docking module through an eye-in-hand camera, and MoveIt plans the arm's approach.</span>
+        </li>
+        <li>
+          <a href="{{ '/projects/project1/' | relative_url }}">Robot arm path planning with A*</a>
+          <span>Ritsumeikan University. A* search for a 3-link arm that prefers poses with high manipulability.</span>
+        </li>
+        <li>
+          <a href="{{ '/projects/project2/' | relative_url }}">Ping pong robot</a>
+          <span>Robot Creation Experiment, Ritsumeikan University. Tracks and returns balls on its own using computer vision.</span>
+        </li>
+        <li>
+          <a href="{{ '/projects/project3/' | relative_url }}">Safety cover for a horizontal milling machine</a>
+          <span>Final year project, Universiti Kuala Lumpur. Guarding that protects operators from flying chips.</span>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- Circle Nav -->
-<div class="circle-nav">
-  <a href="#" data-panel="projects"       class="circle-btn">Projects</a>
-  <a href="#" data-panel="education"      class="circle-btn">Education</a>
-  <a href="#" data-panel="intern"         class="circle-btn">Intern</a>
-  <a href="#" data-panel="about"          class="circle-btn">About Me</a>
-  <a href="#" data-panel="skills"         class="circle-btn">Skills</a>
-  <a href="#" data-panel="certifications" class="circle-btn">Certs</a>
-  <a href="#" data-panel="contact"        class="circle-btn">Contact</a>
-</div>
-
-<!-- Panels -->
-<section id="panel-about" class="content-panel">
-  <h2>About Me</h2>
-  <p>
-    I’m Abdul Muhyi Bin Faidzuli, a Robotics major at Ritsumeikan University.
-    I focus on inverse kinematics, A* planning, 3D Design
-    and deploying autonomous solutions.
-  </p>
-<ul class="about-list">
-  <li><a href="/introduction/" class="content-link">Learn More →</a></li>
-</ul>
+<!-- Journey: a real sequence, so it is a numbered timeline -->
+<section id="journey" class="section">
+  <h2 class="plate"><span data-pixel>Journey</span></h2>
+  <ol class="journey">
+    <li>
+      <p class="when" data-pixel>2017-2020</p>
+      <h3><a href="{{ '/education/smk-agama-kedah/' | relative_url }}">SMK Agama Kedah</a></h3>
+      <p>High school diploma. Led the cleanliness bureau of the school librarians.</p>
+    </li>
+    <li>
+      <p class="when" data-pixel>2021-2024</p>
+      <h3><a href="{{ '/education/kuala-lumpur/' | relative_url }}">Universiti Kuala Lumpur</a></h3>
+      <p>Diploma in Mechanical Engineering at the Malaysian France Institute. Dean's List four times.</p>
+    </li>
+    <li>
+      <p class="when" data-pixel>2022</p>
+      <h3><a href="{{ '/intern/nichias/' | relative_url }}">Nichias FGS</a></h3>
+      <p>Automation intern on the factory floor: welding, grinding, machining and maintenance.</p>
+    </li>
+    <li>
+      <p class="when" data-pixel>2024-2026</p>
+      <h3><a href="{{ '/education/ritsumeikan/' | relative_url }}">Ritsumeikan University</a></h3>
+      <p>Robotics degree at the Biwako Kusatsu campus, finishing with the UR5e docking research.</p>
+    </li>
+    <li class="now">
+      <p class="when" data-pixel>Now</p>
+      <h3>TP Malaysia and Solaine Studio</h3>
+      <p>Working at TP Malaysia, and building games and apps under Solaine Studio.</p>
+    </li>
+  </ol>
 </section>
 
-<section id="panel-projects" class="content-panel">
-  <h2>Projects</h2>
-  <ul>
-    <li><a href="/projects/project1/">Project 1: PATH PLANNING USING A* ALGORITHM</a></li>
-    <li><a href="/projects/project2/">Project 2: PING PONG ROBOT</a></li>
-    <li><a href="/projects/project3/">Project 3: DEVELOPMENT OF SAFETY COVER AT HORIZONTAL MILLING MACHINE</a></li>
-    <li><a href="/projects/project4/">Project 4: AUTOMATED DOCKING APPROACH PHASE FOR UR5E ROBOT USING YOLOV8</a></li>
-  </ul>
-</section>
-
-<section id="panel-education" class="content-panel">
-  <h2>Education</h2>
-  <ul>
-    <li><a href="/education/ritsumeikan/">Ritsumeikan University</a></li>
-    <li><a href="/education/kuala-lumpur/">Kuala Lumpur University</a></li>
-    <li><a href="/education/smk-agama-kedah/">SMK Agama Kedah</a></li>
-  </ul>
-</section>
-
-<section id="panel-intern" class="content-panel">
-  <h2>Intern</h2>
-  <ul>
-    <li><a href="/intern/nichias/">Nichias FGS Sdn. Bhd.</a></li>
-  </ul>
-</section>
-
-<section id="panel-skills" class="content-panel">
-  <h2>Skills & Technologies</h2>
-  <ul class="skills-list">
-    <li><a href="/skills/" class="content-link">View Skills →</a></li>
-  </ul>
-</section>
-
-<section id="panel-certifications" class="content-panel">
-  <h2>Certifications & Courses</h2>
-  <ul class="cert-list">
-    <li><a href="/certifications/" class="content-link">View Certifications →</a></li>
-  </ul>
-</section>
-
-<section id="panel-contact" class="content-panel">
-  <h2>Contact / Hire Me</h2>
-  <form class="contact-form" action="mailto:your.email@example.com" method="post" enctype="text/plain">
-    <label>Name:<br><input type="text" name="Name" required></label><br>
-    <label>Email:<br><input type="email" name="Email" required></label><br>
-    <label>Message:<br><textarea name="Message" rows="5" required></textarea></label><br>
-    <button type="submit" class="form-btn">Send Message</button>
-  </form>
-</section>
-
-<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <a href="https://www.linkedin.com/in/abdul-muhyi03" class="footer-btn" target="_blank">LinkedIn Profile</a>
-    <a href="{{ 'assets/ABDUL MUHYI BIN FAIDZULI_RESUME.pdf' | relative_url }}" class="footer-btn" target="_blank">Download Resume</a>
+<!-- Inventory -->
+<section id="inventory" class="section">
+  <h2 class="plate"><span data-pixel>Inventory</span></h2>
+  <div class="inventory">
+    <div class="pouch window">
+      <h3>Game and app making</h3>
+      <ul class="slots"><li>Unreal Engine</li><li>Unity</li><li>C++</li><li>JavaScript</li><li>HTML and CSS</li></ul>
+    </div>
+    <div class="pouch window">
+      <h3>Robotics</h3>
+      <ul class="slots"><li>ROS</li><li>Gazebo</li><li>MoveIt</li><li>YOLOv8</li><li>MATLAB</li><li>Arduino</li></ul>
+    </div>
+    <div class="pouch window">
+      <h3>Programming</h3>
+      <ul class="slots"><li>Python</li><li>C</li><li>C++</li><li>Git</li><li>Linux</li><li>AWS</li></ul>
+    </div>
+    <div class="pouch window">
+      <h3>CAD and workshop</h3>
+      <ul class="slots"><li>Fusion 360</li><li>AutoCAD</li><li>Solid Edge</li><li>MeshLab</li><li>Lathe</li><li>Milling</li><li>Drilling</li></ul>
+    </div>
+    <div class="pouch window">
+      <h3>Design</h3>
+      <ul class="slots"><li>After Effects</li><li>Photoshop</li><li>Canva</li></ul>
+    </div>
+    <div class="pouch trophies window">
+      <h3>Achievements</h3>
+      <ul class="slots"><li>JLPT N1</li><li>TOEIC 965</li><li>Fundamental IT Engineer (FE)</li></ul>
+      <p class="pouch-more"><a href="{{ '/skills/' | relative_url }}">All skills</a> <a href="{{ '/certifications/' | relative_url }}">Certifications</a></p>
+    </div>
   </div>
-  <blockquote class="footer-quote">
-    “I have not failed. I've just found 10,000 ways that won't work.”<br>— Thomas Edison
-  </blockquote>
-</footer>
+</section>
+
+<!-- Save point -->
+<section id="save-point" class="section">
+  <h2 class="plate"><span data-pixel>Save point</span></h2>
+  <div class="save window">
+    <p>Want to work together, talk about robots, or just say hi? Pick a door.</p>
+    <div class="save-buttons">
+      <a class="game-btn" href="mailto:abdulmuhyi@solainestudio.com">Email me</a>
+      <a class="game-btn" href="https://www.linkedin.com/in/abdul-muhyi03/">LinkedIn</a>
+      <a class="game-btn" href="{{ '/assets/ABDUL MUHYI BIN FAIDZULI_RESUME.pdf' | relative_url }}">Résumé (PDF)</a>
+      <a class="game-btn" href="https://github.com/Kurumin03">GitHub</a>
+    </div>
+  </div>
+</section>

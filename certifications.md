@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Achievements
 title: Certifications & Courses
 permalink: /certifications/
 ---

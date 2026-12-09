@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Journey
 title: Ritsumeikan University
 permalink: /education/ritsumeikan/
 ---

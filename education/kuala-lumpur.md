@@ -1,5 +1,6 @@
 ---
-layout: panel
+layout: page
+chapter: Journey
 title: Universiti Kuala Lumpur
 permalink: /education/kuala-lumpur/
 ---

@@ -1,18 +1,12 @@
 ---
-layout: fullwidth
+layout: page
+chapter: Journey
 title: Education
-permalink: /education
+permalink: /education/
 ---
 
-{% include return.html %}
+# Education
 
-<section class="education-list">
-  <h1>Education</h1>
-  - Ritsumeikan University — Robotics Major  
-  - Kuala Lumpur University  
-  - SMK Agama Kedah  
-</section>
-
-<footer class="page-return-footer">
-  <a href="/" class="return-btn">Return to Home</a>
-</footer>
+- [Ritsumeikan University](/education/ritsumeikan/): Degree in Robotics, 2024 to 2026
+- [Universiti Kuala Lumpur, Malaysian France Institute](/education/kuala-lumpur/): Diploma in Mechanical Engineering, 2021 to 2024
+- [SMK Agama Kedah](/education/smk-agama-kedah/): High school diploma, 2017 to 2020
