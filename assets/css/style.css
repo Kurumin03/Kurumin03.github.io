@@ -299,6 +299,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08
   background: var(--paper-deep); border: 3px solid var(--ink); border-radius: 8px;
 }
 .card-art-logo { object-fit: contain; padding: .6rem; }
+#q-pawstep .card-art { aspect-ratio: 2 / 1; object-fit: cover; }
 #q-celestial .card-art { aspect-ratio: 16 / 9; object-fit: cover; object-position: 70% 50%; }
 .quest-card h3 { margin: .1rem 0 .45rem; font-size: 1.35rem; line-height: 1.25; }
 .quest-card p:not(.tag) { margin: 0 0 1rem; color: var(--ink-soft); }

@@ -238,87 +238,144 @@ def guild():
             + tree(74, 36, 1.0, "green") + tree(60, 46, 0.7, "autumn"))
 
 
+CALICO = [
+    "..........k..o.",
+    "..........kkoo.",
+    "k.........kekeo",
+    "k.........ooooo",
+    ".kssoookkorrnp.",
+    "..ssookkooooo..",
+    "..oooooooooo...",
+    "..o.o....o.o...",
+    "..g.g....g.g...",
+]
+CALICO_PAL = {"o": "#fffaf0", "s": GINGER, "k": "#4a3426", "e": INK, "n": INK, "p": "#f4a7a0", "r": RED, "g": "#d9cdb8"}
+TEAL = "#3f8f86"
+TEAL_DARK = "#2f6f68"
+BOX_GREEN = "#3f7a52"
+SKIN = "#e8b98f"
+
+
+def heart(x, y, s, fill=RED):
+    return path("M%s %s C%s %s %s %s %s %s C%s %s %s %s %s %s Z" % tuple(r(v) for v in (
+        x, y + s * .9, x - s * 1.6, y - s * .2, x - s * .6, y - s * 1.3, x, y - s * .4,
+        x + s * .6, y - s * 1.3, x + s * 1.6, y - s * .2, x, y + s * .9)), fill, sw=1.5)
+
+
+def palm_tree(x, y):
+    fronds = "".join(path("M%s %s q%s %s %s %s" % (r(x + 6), r(y - 58), r(dx * .5), r(dy - 14), r(dx), r(dy)), "none", LEAF, 5)
+                     for dx, dy in [(-26, 6), (-18, 16), (24, 4), (20, 16), (-4, -16), (10, -14)])
+    return (shadow(x, y, 14, 4) + path("M%s %s q-6 -30 %s %s" % (r(x), r(y), r(6), r(-58)), "none", BROWN, 5)
+            + fronds + circle(x + 4, y - 54, 3, BROWN, sw=1) + circle(x + 9, y - 53, 3, BROWN, sw=1))
+
+
 def pawstep():
-    grid = "".join(line(-75 + 20 * i, -46, -75 + 20 * i, 46, GRASS_DARK, 1.2) for i in range(1, 8))
-    grid += "".join(line(-80, -45 + 20 * i, 80, -45 + 20 * i, GRASS_DARK, 1.2) for i in range(1, 5))
-    posts = ""
-    for i in range(11):
-        px = -85 + 17 * i
-        posts += rect(px - 2.5, -60, 5, 10, WOOD, sw=1.5) + rect(px - 2.5, 50, 5, 10, WOOD, sw=1.5)
-    for j in range(7):
-        py = -55 + 18 * j
-        posts += rect(-90, py - 2.5, 10, 5, WOOD, sw=1.5) + rect(80, py - 2.5, 10, 5, WOOD, sw=1.5)
-    paws = "".join(ellipse(-38 + 13 * i, 22 - 3 * i + (4 if i % 2 else 0), 3, 2.3, INK_SOFT, sw=0, opacity=".55")
-                   for i in range(5))
-    return (rect(-85, -55, 170, 110, GRASS, rx=12) + grid
-            + rect(-85, -55, 170, 110, "none", WOOD, 4, rx=12) + posts
-            + paws
-            + shadow(-40, 20, 22, 4) + sprite(CAT, -60, -6, 2.8, CAT_PAL)
-            + shadow(46, 18, 24, 4) + sprite(BOX, 26, -2, 3.4, BOX_PAL)
-            + rect(30, -50, 36, 26, PAPER, rx=7, sw=2)
-            + poly([(40, -24.5), (46, -24.5), (40, -16)], PAPER, sw=0) + path("M40 -24 L40 -16 L47 -24", sw=2)
-            + '<text x="48" y="-31" text-anchor="middle" font-family="Georgia, serif" font-weight="700" '
-              'font-size="19" fill="%s">?</text>' % RED)
+    planks = "".join(line(-86, -46 + 12 * i, 86, -46 + 12 * i, "#b9834a", 1.5) for i in range(1, 8))
+    rail = "".join(path("M%s -62 q-4 6 0 12 q4 6 0 12" % r(-80 + 13 * i), "none", BROWN, 3) for i in range(13))
+    mat = rect(-80, 10, 58, 34, "#e9c98a", INK, 1.8, rx=3)
+    mat += "".join(rect(-76 + 10 * i, 14 + 8 * (j % 2) + 8 * (j // 2) * 2, 5, 5, RED, sw=0, opacity=".75")
+                   for i in range(5) for j in range(3))
+    basket = (rect(-78, -40, 26, 20, SUN_DEEP, rx=7, sw=2)
+              + path("M-76 -30 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4", "none", RED, 2)
+              + ellipse(-65, -41, 14, 4, SUN, sw=2))
+    stool = (rect(-30, -14, 6, 26, TEAL_DARK, sw=2) + rect(0, -14, 6, 26, TEAL_DARK, sw=2)
+             + rect(-26, 0, 28, 4, TEAL_DARK, sw=1.5) + rect(-36, -24, 48, 10, TEAL, rx=2, sw=2.5))
+    box = (poly([(20, -8), (27, -24), (67, -24), (64, -8)], "#e9c9a0", sw=2)
+           + rect(16, -8, 52, 38, "#d9a466", sw=2.5)
+           + rect(16, 7, 52, 12, BOX_GREEN, sw=1.5)
+           + circle(29, 13, 3.6, PAPER_DEEP, sw=0) + circle(53, 13, 3.6, PAPER_DEEP, sw=0)
+           + circle(29, 13, 1.4, SUN_DEEP, sw=0) + circle(53, 13, 1.4, SUN_DEEP, sw=0)
+           + poly([(68, -8), (84, -18), (82, 4), (68, 10)], "#e9c9a0", sw=2)
+           + poly([(16, -8), (4, -16), (8, 4), (16, 8)], "#e9c9a0", sw=2))
+    return (rect(-90, -50, 180, 104, "#d9a466", rx=6, sw=3) + planks
+            + rect(-92, -66, 184, 6, WOOD, sw=2) + rail + rect(-92, -42, 184, 5, WOOD, sw=2)
+            + rect(-96, -74, 9, 32, BROWN, sw=2) + rect(87, -74, 9, 32, BROWN, sw=2)
+            + mat + basket + shadow(-12, 14, 30, 4) + stool
+            + sprite(CALICO, -54, -57, 3.6, CALICO_PAL)
+            + shadow(44, 32, 30, 4) + box
+            + palm_tree(104, 46))
+
+
+def couple():
+    groom = (rect(10, -16, 14, 14, INK_SOFT, rx=4, sw=1.6) + rect(10, -8, 14, 4, SUN, sw=0)
+             + circle(17, -21, 5, SKIN, sw=1.4) + rect(12.5, -28, 9, 4.5, INK, sw=0))
+    bride = (path("M-25 -2 L-23 -16 Q-17 -20 -11 -16 L-9 -2 Z", PAPER, sw=1.6)
+             + circle(-17, -21, 6, PAPER, sw=1.4) + circle(-17, -20.5, 3.4, SKIN, sw=0)
+             + circle(-17, -28, 2, SUN, sw=0))
+    return bride + groom
 
 
 def pelita():
     lamps = ""
-    for lx, ly in [(-84, 34), (-58, 52), (-26, 62), (26, 62), (58, 52), (84, 34)]:
+    for lx, ly in [(-86, 34), (-54, 56), (54, 56), (86, 34)]:
         lamps += (circle(lx, ly - 12, 10, SUN, sw=0, opacity=".38", class_="glow")
                   + path("M%s %s q7 9 14 0 z" % (r(lx - 7), r(ly - 4)), SUN_DEEP, sw=1.6)
-                  + path("M%s %s q-5 -5 0 -12 q5 7 0 12 z" % (r(lx), r(ly - 4)), GINGER, sw=1.2)
-                  + circle(lx, ly - 7, 1.8, SUN, sw=0))
+                  + path("M%s %s q-5 -5 0 -12 q5 7 0 12 z" % (r(lx), r(ly - 4)), GINGER, sw=1.2))
+    manggar = ""
+    for mx in (-20, 20):
+        manggar += line(mx, 66, mx, 24, BROWN, 2.5)
+        manggar += "".join(circle(mx + 9 * math.cos(a), 22 + 9 * math.sin(a), 2.6, c, sw=0.8)
+                           for a, c in zip([i * 0.78 - 3.9 for i in range(6)], [RED, SUN, GINGER, PAPER, RED, SUN]))
+    cake = (rect(-98, -2, 34, 5, BROWN, sw=1.5)
+            + rect(-94, -14, 26, 12, PAPER, sw=2) + rect(-90, -24, 18, 10, PAPER, sw=2) + rect(-86, -32, 10, 8, PAPER, sw=2)
+            + "".join(circle(cx, cy, 1.6, RED, sw=0) for cx, cy in [(-89, -8), (-81, -8), (-73, -8), (-85, -19), (-77, -19)])
+            + heart(-81, -37, 3.2))
+    board = (line(78, -26, 70, 4, BROWN, 2.5) + line(78, -26, 88, 4, BROWN, 2.5)
+             + rect(62, -50, 32, 38, PAPER, sw=2, rx=2) + rect(72, -53, 12, 5, SUN_DEEP, sw=1.5, rx=1.5)
+             + "".join(path("M%s %s l2.5 2.5 l4 -5" % (66, -40 + 9 * i), "none", LEAF, 2) + line(75, -39 + 9 * i, 89, -39 + 9 * i, INK_SOFT, 1.8)
+                       for i in range(3))
+             + heart(78, -14, 2.4))
+    rings = circle(-5, -90, 7, "none", SUN, 3) + circle(5, -90, 7, "none", SUN_DEEP, 3)
     flowers = "".join(circle(fx, fy, 3, c, sw=1)
-                      for fx, fy, c in [(-24, -40, RED), (-12, -44, GINGER), (0, -40, RED), (12, -44, GINGER),
-                                        (24, -40, RED), (-26, -26, GINGER), (26, -26, GINGER)])
-    return (ellipse(0, 22, 100, 48, PAPER)
-            + ellipse(0, 22, 86, 38, "none", SUN_DEEP, 2, stroke_dasharray="3 6")
+                      for fx, fy, c in [(-26, -44, RED), (-14, -48, GINGER), (0, -46, RED), (14, -48, GINGER),
+                                        (26, -44, RED), (-30, -32, GINGER), (30, -32, GINGER)])
+    return (ellipse(0, 22, 102, 48, PAPER)
+            + path("M-12 70 L-8 12 L8 12 L12 70 Z", "#f6d0c8", sw=0, opacity=".9")
             + rect(-46, -60, 7, 60, PAPER, sw=2) + rect(39, -60, 7, 60, PAPER, sw=2)
-            + rect(-36, -52, 72, 48, PAPER, sw=2) + flowers
-            + rect(-26, -20, 18, 16, SUN, rx=3, sw=1.8) + rect(8, -20, 18, 16, SUN, rx=3, sw=1.8)
+            + rect(-36, -54, 72, 50, PAPER, sw=2) + flowers
+            + rect(-28, -20, 20, 18, SUN, rx=3, sw=1.8) + rect(8, -20, 20, 18, SUN, rx=3, sw=1.8)
+            + couple()
             + rect(-52, -4, 104, 16, SUN_DEEP, rx=3) + rect(-40, 12, 80, 8, PAPER_DEEP, rx=2, sw=2)
             + path("M-60 -58 Q0 -104 60 -58 Z", SUN, sw=3)
             + "".join(circle(-50 + 12.5 * i, -58, 3.4, RED, sw=1.2) for i in range(9))
-            + lamps)
+            + rings + heart(-64, -66, 4) + line(-64, -62, -58, -40, INK_SOFT, 1) + heart(-52, -76, 3.4, GINGER)
+            + line(-52, -72, -50, -46, INK_SOFT, 1)
+            + cake + board + lamps + manggar)
 
 
-def ring(x, y, rx, ry, roofs, seed):
+def ring(x, y, rx, ry, roofs, seed, rot=0):
     rnd = random.Random(seed)
-    out = ellipse(x, y, rx, ry, PAPER_DEEP, sw=0)
+    tr = "rotate(%s %s %s)" % (r(rot), r(x), r(y)) if rot else None
+    ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    out = ellipse(x, y, rx, ry, PAPER_DEEP, sw=0, transform=tr)
     hs = []
     for _ in range(int(rx * ry / 120)):
-        a, d = rnd.random() * 2 * math.pi, math.sqrt(rnd.random()) * 0.72
-        hs.append((x + math.cos(a) * rx * d, y + math.sin(a) * ry * d + 4))
+        a, d = rnd.random() * 2 * math.pi, math.sqrt(rnd.random()) * 0.7
+        lx, ly = math.cos(a) * rx * d, math.sin(a) * ry * d
+        hs.append((x + lx * ca - ly * sa, y + lx * sa + ly * ca + 4))
     for hx, hy in sorted(hs, key=lambda p: p[1]):
         out += house(hx, hy, rnd.choice(roofs), 0.85)
-    out += ellipse(x, y, rx, ry, "none", INK, 9) + ellipse(x, y, rx, ry, "none", STONE, 5)
-    out += ellipse(x, y, rx, ry, "none", STONE_DARK, 2, stroke_dasharray="2 5")
+    out += ellipse(x, y, rx, ry, "none", INK, 9, transform=tr) + ellipse(x, y, rx, ry, "none", STONE, 5, transform=tr)
+    out += ellipse(x, y, rx, ry, "none", STONE_DARK, 2, stroke_dasharray="2 5", transform=tr)
     return out
 
 
 def celestial():
-    out = ellipse(0, 32, 142, 88, STONE_DARK) + ellipse(0, 20, 142, 86, GRASS)
-    # castle on the far ridge
-    out += g(rect(-30, -22, 60, 30, STONE) + rect(-40, -38, 15, 46, STONE) + rect(25, -38, 15, 46, STONE)
-             + poly([(-43, -38), (-32.5, -54), (-22, -38)], INK_SOFT, sw=2)
-             + poly([(22, -38), (32.5, -54), (43, -38)], INK_SOFT, sw=2)
-             + "".join(rect(-26 + 12 * i, -28, 6, 6, STONE, sw=2) for i in range(5))
-             + rect(-6, -6, 12, 14, INK, sw=0, rx=5) + banner(-36, -30, 0.7), 40, -70)
-    # districts in rings, the far ones first
-    out += ring(-86, -18, 42, 25, [RED, INK_SOFT], 1) + ring(82, -22, 40, 24, [INK_SOFT, RED], 2)
-    out += ring(0, 10, 60, 36, [RED, INK_SOFT, SUN_DEEP], 3)
-    # bell tower in the middle district
-    out += (shadow(0, 14, 16, 4) + rect(-9, -40, 18, 52, STONE, sw=2.5)
-            + poly([(-13, -40), (0, -68), (13, -40)], INK_SOFT, sw=2.5)
-            + rect(-5, -34, 10, 10, INK, sw=0) + circle(0, -28, 3, SUN, sw=0)
-            + banner(-27, -26, 1) + banner(18, -26, 1))
-    out += ring(-62, 56, 40, 23, [INK_SOFT, RED], 4) + ring(66, 56, 42, 24, [RED, SUN_DEEP], 5)
-    out += path("M-14 46 v-8 a14 14 0 0 1 28 0 v8 z", INK, sw=0)  # main gate
-    # wooden watchtower
+    """Guild City, laid out like a paw print: four toe districts above one palm district."""
+    toes = [(-94, -6, 31, 26, -30), (-37, -50, 32, 27, -10), (37, -50, 32, 27, 10), (94, -6, 31, 26, 30)]
+    out = ellipse(0, 24, 152, 102, STONE_DARK) + ellipse(0, 12, 152, 100, GRASS)
+    for i, (tx, ty, rx, ry, rot) in enumerate(toes):
+        out += ring(tx, ty, rx, ry, [RED, INK_SOFT, SUN_DEEP], 10 + i, rot)
+    out += ring(0, 50, 80, 46, [RED, INK_SOFT, SUN_DEEP], 3)
+    out += (shadow(0, 56, 16, 4) + rect(-9, 8, 18, 48, STONE, sw=2.5)
+            + poly([(-13, 8), (0, -18), (13, 8)], INK_SOFT, sw=2.5)
+            + rect(-5, 14, 10, 10, INK, sw=0) + circle(0, 20, 3, SUN, sw=0)
+            + banner(-27, 22, 1) + banner(18, 22, 1))
+    out += path("M-14 98 v-8 a14 14 0 0 1 28 0 v8 z", INK, sw=0)  # main gate
     out += g(shadow(0, 2, 16, 4) + line(-10, 0, -6, -50, BROWN, 3) + line(10, 0, 6, -50, BROWN, 3)
              + line(-9, -12, 8, -30, BROWN, 2) + line(9, -12, -8, -30, BROWN, 2)
              + rect(-13, -56, 26, 8, WOOD, sw=2) + poly([(-15, -56), (0, -72), (15, -56)], RED, sw=2)
-             + line(0, -72, 0, -84, INK, 1.5) + poly([(0, -84), (11, -80), (0, -76)], LEAF, sw=1), -150, 22)
+             + line(0, -72, 0, -84, INK, 1.5) + poly([(0, -84), (11, -80), (0, -76)], LEAF, sw=1), -158, 40)
     return out
 
 
@@ -400,8 +457,8 @@ def milling():
 # id: (draw, x, y, bbox for the postcard: x0, y0, w, h)
 PLACES = {
     "guild": (guild, 440, 322, (-120, -125, 240, 190)),
-    "pawstep": (pawstep, 215, 320, (-110, -80, 220, 160)),
-    "celestial": (celestial, 790, 230, (-190, -140, 350, 270)),
+    "pawstep": (pawstep, 215, 322, (-112, -92, 240, 160)),
+    "celestial": (celestial, 790, 232, (-185, -112, 345, 250)),
     "pelita": (pelita, 820, 515, (-115, -115, 230, 195)),
     "docking": (docking, 165, 515, (-75, -60, 150, 125)),
     "astar": (maze, 315, 578, (-75, -80, 150, 160)),
@@ -453,6 +510,7 @@ def scenery_items():
 
 
 PLACES_ORDER = list(PLACES)
+POSTCARDS = ["pelita", "docking", "astar", "pingpong", "milling"]  # the others use real art
 
 
 def realm_map():
@@ -514,8 +572,6 @@ def realm_map():
 def postcard(key):
     fn, x, y, (bx, by, bw, bh) = PLACES[key]
     body = rect(bx, by, bw, bh, SAND, sw=0) + ellipse(bx + bw / 2, by + bh * 0.62, bw * 0.48, bh * 0.36, GRASS, sw=0)
-    if key == "celestial":
-        body += g(ruins(), 120, 100)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s %s %s %s">%s%s</svg>'
             % (r(bx), r(by), r(bw), r(bh), body, fn()))
 
@@ -523,7 +579,7 @@ def postcard(key):
 if __name__ == "__main__":
     with open(os.path.join(OUT, "realm-map.svg"), "w", encoding="utf-8") as f:
         f.write(realm_map())
-    for key in PLACES:
+    for key in POSTCARDS:
         with open(os.path.join(OUT, "place-%s.svg" % key), "w", encoding="utf-8") as f:
             f.write(postcard(key))
-    print("wrote realm-map.svg and", len(PLACES), "postcards")
+    print("wrote realm-map.svg and", len(POSTCARDS), "postcards")
